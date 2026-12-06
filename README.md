@@ -15,7 +15,7 @@ Then open <http://localhost:3000>.
 Useful variants:
 
 ```powershell
-# Choose another port
+# Choose another port locally
 $env:PTH_PORT = "8080"; cargo run
 
 # Read data from another directory
@@ -27,7 +27,7 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 ```
 
-The server logs requests and loaded data counts. `GET /healthz` returns `ok`.
+The server logs requests and loaded data counts. `GET /healthz` returns `ok`. When a hosting platform sets `PORT` (Render does), it takes precedence over `PTH_PORT`.
 
 ## Editing the timetable
 

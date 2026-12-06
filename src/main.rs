@@ -20,7 +20,8 @@ async fn main() -> Result<()> {
         .unwrap_or_else(|_| PathBuf::from("data"));
     let data = AppData::load(&data_dir).map_err(anyhow::Error::msg)?;
 
-    let port = std::env::var("PTH_PORT")
+    let port = std::env::var("PORT")
+        .or_else(|_| std::env::var("PTH_PORT"))
         .ok()
         .and_then(|value| value.parse::<u16>().ok())
         .unwrap_or(3000);
