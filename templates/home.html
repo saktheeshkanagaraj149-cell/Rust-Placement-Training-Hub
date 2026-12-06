@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">December 2026 · Placement season</p>
+    <h1>Everything for placement training, in one place.</h1>
+    <p class="hero-lead">Track each training day, open a topic in depth, tick off what you have finished, and walk into interviews prepared.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="/schedule">Open the schedule</a>
+    <a class="button button-ghost" href="/schedule.ics">Add to calendar</a>
+  </div>
+</section>
+
+<div class="dashboard-grid">
+  <section class="panel today-panel" aria-labelledby="today-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Auto-detected in Asia/Kolkata</p>
+        <h2 id="today-heading">Today</h2>
+      </div>
+      <span class="muted">{{ today_label }}</span>
+    </div>
+
+    {% if has_today %}
+    <article class="session-feature" style="--topic-color: {{ today.topic_color }}">
+      <div class="topic-kicker">
+        <span class="topic-icon" aria-hidden="true">{{ today.topic_icon }}</span>
+        <span>{{ today.topic_title }}</span>
+      </div>
+      <h3>Day {{ today.day_number }} · {{ today.time_range }}</h3>
+      <ul class="chip-list">
+        {% for subtopic in today.subtopics %}
+        <li class="chip">{{ subtopic }}</li>
+        {% endfor %}
+      </ul>
+      <div class="meta-row">
+        <span>◷ {{ today.time_range }}</span>
+        <span>⌖ {{ today.mode_label }} · {{ today.venue }}</span>
+        <span>☺ {{ today.trainer }}</span>
+      </div>
+      <div class="button-row">
+        <a class="button" href="{{ today.href }}">Open day details</a>
+        <span class="badge {{ today.status_class }}">{{ today.status_label }}</span>
+      </div>
+    </article>
+    {% else %}
+    <div class="empty-state compact">
+      <p class="empty-icon" aria-hidden="true">☕</p>
+      <h3>No session scheduled today</h3>
+      <p>Use the free time to revise a topic or work through a practice problem.</p>
+      <a class="button button-ghost" href="/#topics">Browse topics</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="panel next-panel" aria-labelledby="next-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Look ahead</p>
+        <h2 id="next-heading">Next session</h2>
+      </div>
+    </div>
+    {% if has_next %}
+    <article class="next-feature" style="--topic-color: {{ next.topic_color }}">
+      <span class="topic-icon large" aria-hidden="true">{{ next.topic_icon }}</span>
+      <div>
+        <h3>{{ next.topic_title }}</h3>
+        <p class="muted">{{ next.date_long }} · {{ next.time_range }}</p>
+      </div>
+    </article>
+    <div class="countdown" data-countdown data-start="{{ next.start_iso }}" aria-live="polite">
+      <div class="countdown-unit"><strong data-countdown-days>--</strong><span>days</span></div>
+      <div class="countdown-unit"><strong data-countdown-hours>--</strong><span>hours</span></div>
+      <div class="countdown-unit"><strong data-countdown-minutes>--</strong><span>min</span></div>
+      <div class="countdown-unit"><strong data-countdown-seconds>--</strong><span>sec</span></div>
+    </div>
+    <a class="text-link" href="{{ next.href }}">Preview the session →</a>
+    {% else %}
+    <div class="empty-state compact">
+      <h3>Nothing else on the calendar</h3>
+      <p>You have reached the end of the current timetable.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel progress-overview" aria-labelledby="progress-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Timetable status</p>
+      <h2 id="progress-heading">Training progress</h2>
+    </div>
+    <strong class="big-percent">{{ progress_percent }}%</strong>
+  </div>
+  <div class="progress-bar large" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}">
+    <span style="width: {{ progress_percent }}%"></span>
+  </div>
+  <div class="progress-foot">
+    <p>{{ done_days }} of {{ total_days }} training days marked done.</p>
+    <a class="text-link" href="/progress">Open the full tracker →</a>
+  </div>
+</section>
+
+<section class="topics-section" id="topics" aria-labelledby="topics-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Six core tracks</p>
+      <h2 id="topics-heading">Training topics</h2>
+    </div>
+    <a class="text-link" href="/search">Search all content →</a>
+  </div>
+  <div class="topic-grid">
+    {% for topic in topics %}
+    <a class="topic-card" href="/topic/{{ topic.slug }}" style="--topic-color: {{ topic.color }}">
+      <span class="topic-icon large" aria-hidden="true">{{ topic.icon }}</span>
+      <h3>{{ topic.title }}</h3>
+      <p>{{ topic.overview }}</p>
+      <div class="topic-card-foot">
+        <span>{{ topic.session_count }} sessions</span>
+        <span>Next: {{ topic.next_date }}</span>
+      </div>
+      <span class="text-link">Explore topic →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

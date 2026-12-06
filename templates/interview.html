@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Question bank + application kit</p>
+    <h1>Interview preparation</h1>
+    <p class="page-lead">Work through the question bank by category, then make sure your resume, GitHub and portfolio are ready to send.</p>
+  </div>
+</header>
+
+<div class="interview-layout">
+  <section class="question-bank" aria-label="Interview question bank">
+    {% for category in categories %}
+    <article class="panel">
+      <div class="section-heading">
+        <h2>{{ category.name }}</h2>
+        <span class="badge">{{ category.questions.len() }} questions</span>
+      </div>
+      <div class="question-list">
+        {% for question in category.questions %}
+        <details class="question">
+          <summary>{{ question.question }}</summary>
+          <div class="answer">
+            <p>{{ question.answer }}</p>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <aside class="checklist-column">
+    <section class="panel sticky-panel">
+      <h2>Application checklist</h2>
+      <p class="muted small">{{ checklist_total }} items to get interview-ready. Ticked items are saved in this browser.</p>
+      <div class="progress" data-prep-progress>
+        <div class="progress-head">
+          <span>Kit completion</span>
+          <strong data-prep-label>0%</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span data-prep-fill></span>
+        </div>
+      </div>
+      {% for checklist in checklists %}
+      <div class="prep-group">
+        <h3>{{ checklist.title }}</h3>
+        <ul class="checklist">
+          {% for item in checklist.items %}
+          <li>
+            <label class="check-row">
+              <input class="prep-check" type="checkbox" id="{{ item.id }}" data-id="{{ item.id }}">
+              <span>{{ item.label }}</span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

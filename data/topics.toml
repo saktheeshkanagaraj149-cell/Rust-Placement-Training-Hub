@@ -1,0 +1,677 @@
+# TODO: replace or extend with your real training material.
+# Every page reads from this file. Keep slugs lowercase with hyphens and use
+# #RRGGBB colours. Interview questions and checklists live at the bottom.
+
+[[topic]]
+slug = "core-java"
+title = "Core Java Programming"
+short_title = "Java"
+color = "#e76f51"
+icon = "☕"
+overview = "Build a strong foundation in Java: the language, the object-oriented model, the standard library, and the habits interviewers expect. Sessions mix short explanations with live coding and review."
+learning_outcomes = [
+  "Read, write and debug idiomatic Java.",
+  "Explain JVM, JDK and JRE and how Java code runs.",
+  "Apply encapsulation, inheritance, polymorphism and interfaces.",
+  "Use collections, generics, exceptions and streams appropriately.",
+  "Discuss concurrency basics and common interview traps."
+]
+subtopics = [
+  "JDK setup, compilation and the JVM",
+  "Variables, primitives, operators and type conversion",
+  "Control flow, methods and scope",
+  "Classes, objects, constructors and encapsulation",
+  "Inheritance, polymorphism and interfaces",
+  "Exceptions and resource management",
+  "Collections framework and generics",
+  "Lambdas, streams and functional interfaces",
+  "Multithreading fundamentals",
+  "JDBC and a first database connection"
+]
+concepts = [
+  "Pass-by-value semantics",
+  "equals() versus ==",
+  "HashMap internals",
+  "Checked versus unchecked exceptions",
+  "Interface default methods",
+  "Immutability and final",
+  "Thread safety and race conditions",
+  "Garbage collection basics"
+]
+practice_problems = [
+  "Build a console-based library management system.",
+  "Find the first non-repeating character in a string.",
+  "Implement a custom stack using generics.",
+  "Merge two sorted lists without using built-in sort.",
+  "Write a producer-consumer demo using BlockingQueue.",
+  "Create a small inventory app backed by JDBC."
+]
+tips = [
+  "Type every example yourself instead of only reading it.",
+  "When a collection is involved, say why you chose it.",
+  "In interviews, state your assumptions before you code."
+]
+
+[[topic.syllabus]]
+title = "Language foundations"
+items = [
+  "JVM, JDK, JRE, bytecode and classpath",
+  "Primitive types, wrappers and casting",
+  "Operators, conditionals, loops and switch",
+  "Methods, overloading and recursion basics"
+]
+
+[[topic.syllabus]]
+title = "Object-oriented Java"
+items = [
+  "Classes, objects, constructors and visibility",
+  "Inheritance, composition and polymorphism",
+  "Abstract classes versus interfaces",
+  "Exception hierarchies and try-with-resources"
+]
+
+[[topic.syllabus]]
+title = "Core APIs and interview essentials"
+items = [
+  "Collections: List, Set, Map and Queue",
+  "Generics and bounded type parameters",
+  "Lambdas, streams and Optional",
+  "Threads, ExecutorService and synchronization",
+  "JDBC prepared statements and connection handling"
+]
+
+[[topic.resources]]
+title = "Oracle Java Tutorials"
+url = "https://dev.java/learn/"
+kind = "Official docs"
+
+[[topic.resources]]
+title = "Baeldung Java Guides"
+url = "https://www.baeldung.com/java-tutorial"
+kind = "Reference"
+
+[[topic.resources]]
+title = "Exercism Java Track"
+url = "https://exercism.org/tracks/java"
+kind = "Practice"
+
+[[topic]]
+slug = "dsa"
+title = "Data Structures and Algorithms (DSA)"
+short_title = "DSA"
+color = "#2a9d8f"
+icon = "🧩"
+overview = "Learn to choose the right data structure, prove a solution's complexity, and communicate your reasoning. The focus is on reusable patterns for coding rounds rather than memorising solutions."
+learning_outcomes = [
+  "Analyse time and space complexity confidently.",
+  "Recognise common patterns such as two pointers, sliding window and BFS.",
+  "Implement core data structures from scratch.",
+  "Choose appropriate structures for a problem.",
+  "Explain a solution and its trade-offs out loud."
+]
+subtopics = [
+  "Big-O and complexity analysis",
+  "Arrays, prefix sums and two pointers",
+  "Strings and pattern matching basics",
+  "Linked lists, stacks and queues",
+  "Hashing and frequency maps",
+  "Recursion and backtracking",
+  "Trees, BSTs and heaps",
+  "Graphs, BFS and DFS",
+  "Shortest paths and topological sort",
+  "Dynamic programming foundations"
+]
+concepts = [
+  "Amortised analysis",
+  "Stable versus unstable sorting",
+  "Monotonic stack",
+  "Heap properties",
+  "Graph representations",
+  "Memoisation versus tabulation",
+  "Edge cases and invariants",
+  "Space-time trade-offs"
+]
+practice_problems = [
+  "Two sum and three sum.",
+  "Longest substring without repeating characters.",
+  "Detect a cycle in a linked list.",
+  "Validate a binary search tree.",
+  "Number of islands with BFS.",
+  "Coin change with memoisation."
+]
+tips = [
+  "Write the brute force first and name its complexity.",
+  "Test with an empty input, one element, duplicates and a large input.",
+  "Practice explaining the invariant, not just the code."
+]
+
+[[topic.syllabus]]
+title = "Foundations"
+items = [
+  "Asymptotic notation and counting operations",
+  "Array and string manipulation",
+  "Hash maps, sets and collision basics",
+  "Recursion call-stack reasoning"
+]
+
+[[topic.syllabus]]
+title = "Core structures"
+items = [
+  "Linked lists, stacks, queues and deques",
+  "Binary trees, BSTs and heaps",
+  "Graph representations and traversals",
+  "Union-find and priority queues"
+]
+
+[[topic.syllabus]]
+title = "Problem-solving patterns"
+items = [
+  "Two pointers and sliding window",
+  "Binary search on the answer",
+  "Backtracking and pruning",
+  "Dynamic programming: 1D, 2D and state design"
+]
+
+[[topic.resources]]
+title = "NeetCode Roadmap"
+url = "https://neetcode.io/roadmap"
+kind = "Practice"
+
+[[topic.resources]]
+title = "VisuAlgo"
+url = "https://visualgo.net/en"
+kind = "Visualisation"
+
+[[topic.resources]]
+title = "Competitive Programmer's Handbook"
+url = "https://cses.fi/book/book.pdf"
+kind = "Free book"
+
+[[topic]]
+slug = "ai-tools"
+title = "AI Tools & AI-Assisted Development"
+short_title = "AI tools"
+color = "#8b5cf6"
+icon = "🤖"
+overview = "Use AI tools deliberately: to explore, review, test and document code while keeping responsibility for correctness. We cover prompting, verification, privacy and the limits of assistants."
+learning_outcomes = [
+  "Write precise prompts with context, constraints and examples.",
+  "Use AI to review code and generate tests critically.",
+  "Spot hallucinations and verify generated claims.",
+  "Keep sensitive data out of third-party tools.",
+  "Document when and how AI was used."
+]
+subtopics = [
+  "How language models work at a high level",
+  "Prompt structure: role, context, constraints, examples",
+  "AI-assisted code review",
+  "Test generation and edge cases",
+  "Debugging with AI",
+  "Documentation and commit messages",
+  "Embeddings and semantic search",
+  "Privacy, security and responsible use",
+  "Guardrails and human-in-the-loop workflows"
+]
+concepts = [
+  "Tokenisation and context windows",
+  "Hallucination",
+  "Prompt injection",
+  "Retrieval-augmented generation",
+  "Embeddings and similarity",
+  "Human review and provenance",
+  "Data privacy",
+  "Evaluation and benchmarking"
+]
+practice_problems = [
+  "Turn a vague prompt into a testable specification.",
+  "Ask two tools to review the same function and compare findings.",
+  "Generate unit tests, then remove the weak ones.",
+  "Build a tiny semantic search demo over your notes.",
+  "Write a team policy for safe AI use."
+]
+tips = [
+  "Treat model output as a draft from a fast but overconfident teammate.",
+  "Ask for assumptions, alternatives and failure cases, not just code.",
+  "Never paste credentials, private customer data or proprietary code without permission."
+]
+
+[[topic.syllabus]]
+title = "Working with assistants"
+items = [
+  "Choosing the right tool for exploration, coding or review",
+  "Prompt patterns and iterative refinement",
+  "Reading diffs and reviewing suggestions",
+  "Using AI for tests, docs and naming"
+]
+
+[[topic.syllabus]]
+title = "Building with AI"
+items = [
+  "Embeddings and semantic search",
+  "Retrieval-augmented generation overview",
+  "Simple guardrails and evaluation",
+  "Cost, latency and model selection"
+]
+
+[[topic.syllabus]]
+title = "Professional responsibility"
+items = [
+  "Data classification and privacy",
+  "Prompt injection and untrusted content",
+  "Attribution, licensing and disclosure",
+  "When not to use an AI tool"
+]
+
+[[topic.resources]]
+title = "OpenAI Prompt Engineering Guide"
+url = "https://platform.openai.com/docs/guides/prompt-engineering"
+kind = "Guide"
+
+[[topic.resources]]
+title = "Google Machine Learning Crash Course"
+url = "https://developers.google.com/machine-learning/crash-course"
+kind = "Course"
+
+[[topic.resources]]
+title = "OWASP Top 10 for LLM Applications"
+url = "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+kind = "Security"
+
+[[topic]]
+slug = "hands-on-coding"
+title = "Hands-on Coding and Problem-Solving"
+short_title = "Coding lab"
+color = "#3b82f6"
+icon = "⌨️"
+overview = "A lab-first track: small, realistic coding tasks, tests, reviews and debugging. You will practice the loop of understanding, implementing, testing and improving rather than chasing a perfect first draft."
+learning_outcomes = [
+  "Break a fuzzy task into small verifiable steps.",
+  "Write tests that describe expected behaviour.",
+  "Debug systematically using logs, tests and hypotheses.",
+  "Review code constructively and receive feedback.",
+  "Work effectively in a pair or small team."
+]
+subtopics = [
+  "Reading a starter repository",
+  "Problem decomposition",
+  "Writing failing tests first",
+  "Debugging with breakpoints and logs",
+  "Refactoring safely",
+  "Pair programming and code review",
+  "SQL joins and aggregates",
+  "API debugging with curl/Postman",
+  "Performance profiling",
+  "Contest-style practice"
+]
+concepts = [
+  "Tight feedback loops",
+  "Red-green-refactor",
+  "Reproducible bugs",
+  "Edge-case testing",
+  "Git branches and pull requests",
+  "Timeboxing",
+  "Readable names",
+  "Measuring before optimising"
+]
+practice_problems = [
+  "Fix a failing test suite in a small repository.",
+  "Add validation and tests to a REST endpoint.",
+  "Optimise an accidental O(n²) loop.",
+  "Write five SQL queries against a sample schema.",
+  "Pair on a feature and rotate roles every 20 minutes."
+]
+tips = [
+  "Reproduce the bug before changing anything.",
+  "Make the smallest change that proves your hypothesis.",
+  "Leave the code cleaner than you found it, but keep the diff reviewable."
+]
+
+[[topic.syllabus]]
+title = "Engineering habits"
+items = [
+  "Reading unfamiliar code",
+  "Small commits and meaningful messages",
+  "Tests as documentation",
+  "Pull request reviews"
+]
+
+[[topic.syllabus]]
+title = "Debug and improve"
+items = [
+  "Using a debugger",
+  "Reading stack traces and logs",
+  "Profiling hot paths",
+  "Refactoring with confidence"
+]
+
+[[topic.syllabus]]
+title = "Team practice"
+items = [
+  "Pair programming",
+  "Splitting work",
+  "Handling review feedback",
+  "Demoing your work"
+]
+
+[[topic.resources]]
+title = "The Missing Semester of Your CS Education"
+url = "https://missing.csail.mit.edu/"
+kind = "Course"
+
+[[topic.resources]]
+title = "Refactoring Golf"
+url = "https://github.com/ivanpaulovich/refactoring-golf"
+kind = "Practice"
+
+[[topic.resources]]
+title = "LeetCode"
+url = "https://leetcode.com/"
+kind = "Practice"
+
+[[topic]]
+slug = "industry-project"
+title = "Industry-Oriented Project Development"
+short_title = "Project"
+color = "#f59e0b"
+icon = "🏗️"
+overview = "Take a project from brief to demo using a lightweight professional workflow: user stories, sprint planning, code quality gates, testing and a clear final presentation. This is where individual skills become a team deliverable."
+learning_outcomes = [
+  "Turn a brief into user stories and acceptance criteria.",
+  "Plan and run a short sprint with a team.",
+  "Use Git, pull requests and a project board professionally.",
+  "Add tests, linting and a deployment path.",
+  "Present technical decisions to a non-technical audience."
+]
+subtopics = [
+  "Understanding the business brief",
+  "User stories and acceptance criteria",
+  "Architecture sketches and trade-offs",
+  "Sprint planning and estimation",
+  "Git flow and pull requests",
+  "Code quality and CI checks",
+  "Testing strategy",
+  "Deployment and environment configuration",
+  "Demo storytelling and retrospectives"
+]
+concepts = [
+  "MVP scope",
+  "Definition of done",
+  "Technical debt",
+  "Continuous integration",
+  "Environment variables and secrets",
+  "Observability basics",
+  "Stakeholder communication",
+  "Retrospectives"
+]
+practice_problems = [
+  "Write ten user stories for a campus event app.",
+  "Sketch a three-tier architecture and justify it.",
+  "Create a CI workflow that runs tests and lint.",
+  "Prepare a five-minute demo with a fallback plan.",
+  "Run a retrospective and pick one process improvement."
+]
+tips = [
+  "A working narrow feature beats a broken broad one.",
+  "Keep secrets out of Git from the first commit.",
+  "Demo the user journey, not a tour of your folder structure."
+]
+
+[[topic.syllabus]]
+title = "Discover and plan"
+items = [
+  "Brief analysis and users",
+  "User stories and acceptance criteria",
+  "Wireframes and architecture",
+  "Sprint goals and estimation"
+]
+
+[[topic.syllabus]]
+title = "Build and quality"
+items = [
+  "Branching and pull requests",
+  "Automated tests and linting",
+  "Code review",
+  "Configuration and secrets"
+]
+
+[[topic.syllabus]]
+title = "Ship and present"
+items = [
+  "Deployment checklist",
+  "Monitoring and error handling",
+  "Demo script",
+  "Retrospective and next steps"
+]
+
+[[topic.resources]]
+title = "Atlassian Agile Coach"
+url = "https://www.atlassian.com/agile"
+kind = "Guide"
+
+[[topic.resources]]
+title = "GitHub Skills"
+url = "https://skills.github.com/"
+kind = "Practice"
+
+[[topic.resources]]
+title = "The Twelve-Factor App"
+url = "https://12factor.net/"
+kind = "Reference"
+
+[[topic]]
+slug = "interview-prep"
+title = "Technical Interview Preparation"
+short_title = "Interview prep"
+color = "#ef476f"
+icon = "🎯"
+overview = "Prepare the whole interview, not just the code: your story, resume, project explanations, behavioural answers and the questions you ask back. Practice is live, with peers and rubrics."
+learning_outcomes = [
+  "Deliver a clear 60-second introduction.",
+  "Explain projects and trade-offs at multiple depths.",
+  "Structure behavioural answers with STAR.",
+  "Solve and narrate a technical problem under time pressure.",
+  "Leave an interview with useful questions and follow-up notes."
+]
+subtopics = [
+  "Resume and LinkedIn review",
+  "The 60-second introduction",
+  "STAR behavioural answers",
+  "DSA communication",
+  "Java and language-specific questions",
+  "Project deep-dives",
+  "System design basics",
+  "HR and salary discussion basics",
+  "Mock interviews and feedback",
+  "Questions to ask interviewers"
+]
+concepts = [
+  "Structured communication",
+  "Trade-off reasoning",
+  "Impact metrics",
+  "Failure and learning stories",
+  "Clarifying requirements",
+  "Thinking aloud",
+  "Follow-up etiquette",
+  "Negotiation basics"
+]
+practice_problems = [
+  "Record and review your introduction.",
+  "Explain one project in 1, 3 and 10 minutes.",
+  "Run a 20-minute peer mock DSA round.",
+  "Rewrite five resume bullets with measurable impact.",
+  "Prepare five thoughtful questions for an interviewer."
+]
+tips = [
+  "Specific stories with numbers beat generic adjectives.",
+  "If you are stuck in a coding round, say what you know and what you are testing next.",
+  "Send a short thank-you note after the interview."
+]
+
+[[topic.syllabus]]
+title = "Applications"
+items = [
+  "One-page resume structure",
+  "GitHub and portfolio links",
+  "LinkedIn essentials",
+  "Cover-note templates"
+]
+
+[[topic.syllabus]]
+title = "Interview rounds"
+items = [
+  "Introduction and behavioural",
+  "DSA and coding communication",
+  "Core language questions",
+  "Project deep-dive",
+  "HR and role-fit questions"
+]
+
+[[topic.syllabus]]
+title = "Practice and feedback"
+items = [
+  "Peer mock interviews",
+  "Rubrics and self-review",
+  "Handling rejection",
+  "Follow-up and negotiation"
+]
+
+[[topic.resources]]
+title = "Tech Interview Handbook"
+url = "https://www.techinterviewhandbook.org/"
+kind = "Free guide"
+
+[[topic.resources]]
+title = "STAR Method Guide"
+url = "https://www.themuse.com/advice/star-interview-method"
+kind = "Article"
+
+[[topic.resources]]
+title = "System Design Primer"
+url = "https://github.com/donnemartin/system-design-primer"
+kind = "GitHub"
+
+# ---------------------------------------------------------------------------
+# Interview question bank
+# ---------------------------------------------------------------------------
+
+[[interview_question]]
+category = "Java"
+question = "What is the difference between JVM, JDK and JRE?"
+answer = "The JVM executes Java bytecode. The JRE bundles the JVM plus core libraries needed to run Java applications. The JDK includes the JRE plus development tools such as javac, jar and the debugger, so it is what you need to build code."
+
+[[interview_question]]
+category = "Java"
+question = "Explain the four pillars of OOP with Java examples."
+answer = "Encapsulation hides state behind methods (private fields with getters). Inheritance reuses behaviour through an is-a relationship (a SavingsAccount extends Account). Polymorphism lets one interface represent multiple implementations (List backed by ArrayList or LinkedList). Abstraction exposes what an object does while hiding how (an interface PaymentService)."
+
+[[interview_question]]
+category = "Java"
+question = "What is the difference between == and .equals()?"
+answer = "For object references, == compares identity (the same object), while .equals() compares logical equality when a class overrides it, as String and the wrapper classes do. For primitives, == compares values. Always override hashCode when you override equals."
+
+[[interview_question]]
+category = "Java"
+question = "How does a HashMap work internally?"
+answer = "A HashMap stores entries in an array of buckets keyed by a spread hash. Collisions are handled with a linked list and, in modern Java, a red-black tree once a bucket grows large enough. It resizes at a load factor of 0.75. Keys need consistent equals/hashCode, and it is not thread-safe."
+
+[[interview_question]]
+category = "Java"
+question = "When would you use an interface instead of an abstract class?"
+answer = "Use an interface to describe a capability that unrelated classes can implement, and when you need multiple inheritance of type. Use an abstract class when implementations share state or reusable behaviour and you want a single base class with constructors and protected helpers."
+
+[[interview_question]]
+category = "DSA"
+question = "How do you detect a cycle in a linked list?"
+answer = "Use Floyd's tortoise and hare: move one pointer one node and another two nodes at a time. If they meet, a cycle exists. If the fast pointer reaches null, the list ends. After meeting, reset one pointer to the head and advance both one step to find the cycle start. O(n) time, O(1) space."
+
+[[interview_question]]
+category = "DSA"
+question = "What is the difference between time and space complexity?"
+answer = "Time complexity describes how work grows with input size; space complexity describes extra memory used as input size grows. Both use asymptotic notation. An algorithm can trade one for the other, for example memoisation speeding up recursion by storing results."
+
+[[interview_question]]
+category = "DSA"
+question = "When would you use a heap?"
+answer = "Use a heap when you repeatedly need the minimum or maximum element: priority queues, k-largest elements, merging sorted streams, Dijkstra's frontier, or scheduling. A binary heap gives O(log n) insert/remove and O(1) peek."
+
+[[interview_question]]
+category = "DSA"
+question = "How would you find duplicates in an array?"
+answer = "Clarify constraints first. A HashSet gives O(n) time and O(n) space. If values are bounded, mark indices in-place for O(1) extra space. If the array is sorted, compare adjacent values. In an interview, state the trade-offs before coding."
+
+[[interview_question]]
+category = "HR"
+question = "Tell me about yourself."
+answer = "Use a present-past-future structure in about 60 seconds: who you are now (course, interests), one or two experiences that shaped you, and why this role is the logical next step. Keep it relevant to the job and end with why you are here."
+
+[[interview_question]]
+category = "HR"
+question = "Why should we hire you?"
+answer = "Connect three things: the role's needs, evidence that you can meet them, and how you will grow. Mention a relevant project or skill, a behavioural strength backed by a story, and the value you can add in the first six months. Be specific, not boastful."
+
+[[interview_question]]
+category = "HR"
+question = "Describe a time you handled failure."
+answer = "Use STAR. Pick a real failure with a clear consequence, own your part without blaming others, and focus on what you changed afterwards. End with the measurable improvement or the lesson you now apply."
+
+[[interview_question]]
+category = "HR"
+question = "Where do you see yourself in five years?"
+answer = "Show direction without pretending to know the exact job title. Talk about deepening technical skill, taking ownership of larger problems, and mentoring others. Align that growth with the company's likely path."
+
+[[interview_question]]
+category = "Projects"
+question = "Walk me through your project architecture."
+answer = "Start with the problem and user, then draw the main components and their responsibilities, the data flow, and one key trade-off. Mention testing and deployment. Keep the first version to three minutes and let the interviewer choose where to go deeper."
+
+[[interview_question]]
+category = "Projects"
+question = "What was the hardest bug you fixed?"
+answer = "Describe the symptom, how you reproduced it, the hypotheses you tested, and the root cause. Explain the fix and how you prevented a regression with a test. The reasoning process matters more than the bug itself."
+
+[[interview_question]]
+category = "Projects"
+question = "How did you test your project?"
+answer = "Explain the layers: unit tests for core logic, integration tests for boundaries such as the database or API, and manual end-to-end checks. Mention edge cases, CI, and any test you would add with more time."
+
+[[interview_question]]
+category = "Projects"
+question = "What would you improve with more time?"
+answer = "Pick one honest, specific improvement and justify it with user impact or engineering risk. Examples: add observability, reduce a known bottleneck, improve accessibility, or harden error handling. Show that you understand the trade-off rather than listing everything."
+
+# ---------------------------------------------------------------------------
+# Application checklists
+# ---------------------------------------------------------------------------
+
+[[checklist]]
+title = "Resume"
+items = [
+  "One page, clear sections and consistent formatting",
+  "Each bullet starts with an action verb and includes impact",
+  "Projects link to a live demo or repository",
+  "Skills match the roles you are applying for",
+  "No typos: proofread once on paper and once out loud",
+  "Saved as a text-friendly PDF with your name in the filename"
+]
+
+[[checklist]]
+title = "GitHub"
+items = [
+  "Profile README explains who you are and what you build",
+  "Pinned repositories are the strongest three or four",
+  "Each pinned repo has a README with setup and screenshots",
+  "Commit history shows meaningful messages",
+  "No secrets, API keys or huge generated files in history",
+  "Tests run in CI (or a clear local test command)"
+]
+
+[[checklist]]
+title = "Portfolio"
+items = [
+  "A short hero that states your focus and links to contact",
+  "Three project case studies: problem, approach, result",
+  "Working links, no 404s, and mobile-friendly layout",
+  "About page with a professional photo or simple visual",
+  "Resume PDF downloadable from the site",
+  "Custom domain or clean URL, plus analytics if useful"
+]

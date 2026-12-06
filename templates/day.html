@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/schedule">Schedule</a>
+  <span aria-hidden="true">/</span>
+  <span>Day {{ day_number }}</span>
+</nav>
+
+<section class="day-hero" style="--topic-color: {{ topic_color }}">
+  <div class="day-hero-main">
+    <p class="eyebrow">Day {{ day_number }} · {{ weekday }}</p>
+    <h1>{{ topic_title }}</h1>
+    <p class="day-date">{{ date_long }}</p>
+    <div class="chip-row">
+      <span class="badge {{ status_class }}">{{ status_label }}</span>
+      <span class="badge">{{ mode_icon }} {{ mode_label }}</span>
+      <span class="badge">◷ {{ time_range }}</span>
+    </div>
+  </div>
+  <dl class="day-facts">
+    <div><dt>Timing</dt><dd>{{ time_range }}</dd></div>
+    <div><dt>Duration</dt><dd>{{ duration_minutes }} minutes</dd></div>
+    <div><dt>Trainer</dt><dd>{{ trainer }}</dd></div>
+    <div><dt>Venue</dt><dd>{{ venue }} · {{ mode_label }}</dd></div>
+  </dl>
+</section>
+
+<div class="day-layout">
+  <div class="day-main">
+    <section class="panel">
+      <h2>Topics covered</h2>
+      {% if subtopics.is_empty() %}
+      <p class="muted">The detailed topic list for this day is being finalised.</p>
+      {% else %}
+      <ul class="icon-list">
+        {% for subtopic in subtopics %}
+        <li><span class="list-marker" aria-hidden="true">✓</span>{{ subtopic }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Tasks for the day</h2>
+      {% if tasks.is_empty() %}
+      <p class="muted">No tasks have been set for this session.</p>
+      {% else %}
+      <ol class="task-list">
+        {% for task in tasks %}
+        <li>{{ task }}</li>
+        {% endfor %}
+      </ol>
+      <p class="muted small">Tick these off on the <a href="/progress">progress tracker</a>.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Notes</h2>
+      {% if notes.is_empty() %}
+      <p class="muted">No additional notes for this day.</p>
+      {% else %}
+      <p class="prewrap">{{ notes }}</p>
+      {% endif %}
+    </section>
+
+    {% if !resources.is_empty() %}
+    <section class="panel">
+      <h2>Useful resources</h2>
+      <ul class="resource-list">
+        {% for resource in resources %}
+        <li>
+          <a href="{{ resource.url }}" target="_blank" rel="noreferrer">{{ resource.title }}</a>
+          {% if resource.kind != "" %}<span class="badge">{{ resource.kind }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="day-side">
+    <section class="panel">
+      <h2>Before you arrive</h2>
+      {% if prerequisites.is_empty() %}
+      <p class="muted">Nothing specific to bring. A notebook and laptop are always useful.</p>
+      {% else %}
+      <ul class="icon-list">
+        {% for prerequisite in prerequisites %}
+        <li><span class="list-marker" aria-hidden="true">→</span>{{ prerequisite }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="panel topic-summary" style="--topic-color: {{ topic_color }}">
+      <div class="topic-kicker"><span class="topic-icon" aria-hidden="true">{{ topic_icon }}</span>{{ topic_short }}</div>
+      <h2>About this topic</h2>
+      <p>{{ topic_overview }}</p>
+      <a class="text-link" href="/topic/{{ topic_slug }}">Explore the full topic →</a>
+    </section>
+  </aside>
+</div>
+
+<nav class="day-pager" aria-label="Previous and next training day">
+  {% if prev.has %}
+  <a class="pager-link" href="{{ prev.href }}">
+    <span>← Previous day</span>
+    <strong>{{ prev.date_short }} · {{ prev.topic_title }}</strong>
+  </a>
+  {% else %}
+  <span class="pager-placeholder"></span>
+  {% endif %}
+  {% if next.has %}
+  <a class="pager-link align-right" href="{{ next.href }}">
+    <span>Next day →</span>
+    <strong>{{ next.date_short }} · {{ next.topic_title }}</strong>
+  </a>
+  {% endif %}
+</nav>
+{% endblock %}

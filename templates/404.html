@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="empty-page">
+  <p class="eyebrow">404 · off the timetable</p>
+  <h1>Page not found</h1>
+  <p class="page-lead">{{ message }}</p>
+  <div class="button-row">
+    <a class="button" href="/">Back to the dashboard</a>
+    <a class="button button-ghost" href="/schedule">Open the schedule</a>
+  </div>
+</section>
+{% endblock %}

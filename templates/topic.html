@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Dashboard</a>
+  <span aria-hidden="true">/</span>
+  <span>Topics</span>
+  <span aria-hidden="true">/</span>
+  <span>{{ topic.short_title }}</span>
+</nav>
+
+<header class="topic-hero" style="--topic-color: {{ topic.color }}">
+  <span class="topic-icon hero-icon" aria-hidden="true">{{ topic.icon }}</span>
+  <div>
+    <p class="eyebrow">Training topic</p>
+    <h1>{{ topic.title }}</h1>
+    <p class="page-lead">{{ topic.overview }}</p>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <div class="topic-main">
+    <section class="panel">
+      <h2>Learning outcomes</h2>
+      <ul class="icon-list">
+        {% for outcome in topic.learning_outcomes %}
+        <li><span class="list-marker" aria-hidden="true">✓</span>{{ outcome }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel" id="syllabus">
+      <h2>Syllabus</h2>
+      <div class="syllabus">
+        {% for section in topic.syllabus %}
+        <details class="syllabus-section" open>
+          <summary>{{ section.title }}</summary>
+          <ul class="icon-list">
+            {% for item in section.items %}
+            <li><span class="list-marker" aria-hidden="true">•</span>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel" id="subtopics">
+      <h2>Subtopics</h2>
+      <ul class="chip-list spacious">
+        {% for subtopic in topic.subtopics %}
+        <li class="chip">{{ subtopic }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Important concepts</h2>
+      <ul class="concept-grid">
+        {% for concept in topic.concepts %}
+        <li>{{ concept }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Practice problems</h2>
+      <ol class="task-list">
+        {% for problem in topic.practice_problems %}
+        <li>{{ problem }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Resources</h2>
+      <ul class="resource-list">
+        {% for resource in topic.resources %}
+        <li>
+          <a href="{{ resource.url }}" target="_blank" rel="noreferrer">{{ resource.title }}</a>
+          {% if resource.kind != "" %}<span class="badge">{{ resource.kind }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel tips-panel">
+      <h2>Trainer tips</h2>
+      <ul class="icon-list">
+        {% for tip in topic.tips %}
+        <li><span class="list-marker" aria-hidden="true">★</span>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="topic-side">
+    <section class="panel sticky-panel">
+      <h2>Sessions for this topic</h2>
+      {% if has_sessions %}
+      <ol class="session-mini-list">
+        {% for session in sessions %}
+        <li style="--topic-color: {{ topic.color }}">
+          <a href="{{ session.href }}">
+            <span class="mini-date">{{ session.weekday }} · {{ session.date_short }}</span>
+            <strong>{{ session.time_range }}</strong>
+            <span class="muted">{{ session.trainer }}</span>
+            <span class="muted">{{ session.mode_label }} · {{ session.venue }}</span>
+            <span class="badge {{ session.status_class }}">{{ session.status_label }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="muted">No sessions for this topic are scheduled yet.</p>
+      {% endif %}
+      <a class="button button-ghost full-width" href="/schedule">Open the full schedule</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

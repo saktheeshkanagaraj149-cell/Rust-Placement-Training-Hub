@@ -1,0 +1,338 @@
+# TODO: replace with real timetable.
+# This is realistic placeholder data for December 2026. Edit dates, topics,
+# timings, trainers, venues and statuses here; no Rust changes are needed.
+
+[meta]
+title = "Placement Training Hub"
+timezone = "Asia/Kolkata"
+note = "TODO: replace with real timetable. Placeholder December 2026 schedule."
+
+[[day]]
+date = "2026-12-01"
+day_number = 1
+topic = "core-java"
+subtopics = ["Java setup and IDE workflow", "JVM, JDK and JRE", "Variables, types and operators"]
+start = "09:00"
+end = "12:00"
+trainer = "Priya Raman"
+mode = "offline"
+venue = "Seminar Hall A"
+status = "done"
+prerequisites = ["Laptop with JDK 21 installed", "VS Code or IntelliJ IDEA"]
+tasks = ["Install JDK 21 and verify with java -version", "Write and run a Hello World program", "Solve five type-conversion exercises"]
+notes = "Bring a charger. We will pair up for the IDE setup clinic in the last hour."
+
+[[day]]
+date = "2026-12-02"
+day_number = 2
+topic = "core-java"
+subtopics = ["Classes and objects", "Encapsulation and inheritance", "Polymorphism and interfaces"]
+start = "09:00"
+end = "12:00"
+trainer = "Priya Raman"
+mode = "offline"
+venue = "Seminar Hall A"
+status = "done"
+prerequisites = ["Day 1 Java setup"]
+tasks = ["Model a Library system with classes", "Refactor duplicated code using inheritance", "Complete the OOP worksheet"]
+notes = "We will review one solution together at 11:30."
+
+[[day]]
+date = "2026-12-03"
+day_number = 3
+topic = "dsa"
+subtopics = ["Complexity analysis", "Arrays and strings", "Two-pointer patterns"]
+start = "10:00"
+end = "13:00"
+trainer = "Arun Menon"
+mode = "offline"
+venue = "Lab 2"
+status = "done"
+prerequisites = ["Comfort with loops and functions in any language"]
+tasks = ["Solve two-sum and valid-palindrome", "Write a complexity table for each solution", "Attempt the prefix-sum challenge"]
+notes = "Whiteboard first, code second. Pseudocode is welcome."
+
+[[day]]
+date = "2026-12-04"
+day_number = 4
+topic = "dsa"
+subtopics = ["Linked lists", "Stacks and queues", "Hashing basics"]
+start = "09:30"
+end = "12:30"
+trainer = "Arun Menon"
+mode = "offline"
+venue = "Lab 2"
+status = "done"
+prerequisites = ["Arrays and strings revision"]
+tasks = ["Reverse a linked list iteratively", "Implement a queue using two stacks", "Solve the first non-repeating character problem"]
+notes = "Keep a personal error log of edge cases you miss."
+
+[[day]]
+date = "2026-12-05"
+day_number = 5
+topic = "ai-tools"
+subtopics = ["Prompting fundamentals", "Using AI for code review", "Hallucination and verification"]
+start = "10:00"
+end = "12:30"
+trainer = "Divya Shah"
+mode = "online"
+venue = "Google Meet"
+status = "done"
+prerequisites = ["A free account on one AI coding assistant"]
+tasks = ["Rewrite a vague prompt into a precise one", "Ask an AI tool to review a small program", "Record one example where the AI was wrong"]
+notes = "Use AI as a reviewer, not as a substitute for understanding."
+
+[[day]]
+date = "2026-12-06"
+day_number = 6
+topic = "hands-on-coding"
+subtopics = ["Problem decomposition", "Debugging with tests", "Pair programming"]
+start = "09:00"
+end = "12:00"
+trainer = "Karthik Iyer"
+mode = "offline"
+venue = "Programming Lab 1"
+status = "upcoming"
+prerequisites = ["A GitHub account", "Any language installed (Java or Python preferred)"]
+tasks = ["Fix the failing tests in the starter repository", "Add three edge-case tests", "Push your branch and open a pull request"]
+notes = "Bring your own laptop. Work in pairs and rotate the driver every 20 minutes."
+
+[[day]]
+date = "2026-12-07"
+day_number = 7
+topic = "ai-tools"
+subtopics = ["AI-assisted debugging", "Test generation", "Responsible use at work"]
+start = "09:00"
+end = "11:30"
+trainer = "Divya Shah"
+mode = "online"
+venue = "Google Meet"
+status = "upcoming"
+prerequisites = ["Day 5 AI tools session"]
+tasks = ["Debug a failing snippet with AI prompts", "Generate and review unit tests", "Write a one-page responsible-use checklist"]
+notes = "We will compare two AI tools on the same task."
+
+[[day]]
+date = "2026-12-08"
+day_number = 8
+topic = "hands-on-coding"
+subtopics = ["Recursion practice", "Sliding window", "Code review etiquette"]
+start = "09:00"
+end = "12:00"
+trainer = "Karthik Iyer"
+mode = "offline"
+venue = "Programming Lab 1"
+status = "upcoming"
+prerequisites = ["Day 6 coding lab"]
+tasks = ["Solve three recursion warm-ups", "Implement a sliding-window maximum", "Review a peer's pull request"]
+notes = "No AI assistant during the first hour. We will discuss trade-offs after the break."
+
+[[day]]
+date = "2026-12-09"
+day_number = 9
+topic = "industry-project"
+subtopics = ["Project brief walkthrough", "User stories and acceptance criteria", "Git branching strategy"]
+start = "09:30"
+end = "12:30"
+trainer = "Meera Krishnan"
+mode = "offline"
+venue = "Project Room 3"
+status = "upcoming"
+prerequisites = ["Git basics", "Team formed (3–4 people)"]
+tasks = ["Choose a project from the brief", "Write five user stories", "Create a GitHub project board"]
+notes = "Teams should leave with a named scrum lead and a first sprint goal."
+
+[[day]]
+date = "2026-12-10"
+day_number = 10
+topic = "interview-prep"
+subtopics = ["Resume story bank", "Behavioural questions", "STAR answers"]
+start = "14:00"
+end = "16:30"
+trainer = "Nandini Rao"
+mode = "offline"
+venue = "Placement Cell Hall"
+status = "upcoming"
+prerequisites = ["Bring your current resume"]
+tasks = ["Write three STAR stories", "Draft a 60-second introduction", "Give one peer mock answer"]
+notes = "One-page resumes preferred. We will mark them up together."
+
+[[day]]
+date = "2026-12-11"
+day_number = 11
+topic = "core-java"
+subtopics = ["Collections framework", "Generics", "Exception handling"]
+start = "09:00"
+end = "12:00"
+trainer = "Priya Raman"
+mode = "offline"
+venue = "Seminar Hall A"
+status = "upcoming"
+prerequisites = ["OOP revision"]
+tasks = ["Compare ArrayList, LinkedList and HashMap", "Write a custom exception", "Solve the inventory-manager kata"]
+notes = "Come ready to explain when you would choose each collection."
+
+[[day]]
+date = "2026-12-12"
+day_number = 12
+topic = "dsa"
+subtopics = ["Trees and traversal", "Binary search trees", "Heap basics"]
+start = "09:00"
+end = "12:00"
+trainer = "Arun Menon"
+mode = "offline"
+venue = "Lab 2"
+status = "upcoming"
+prerequisites = ["Recursion comfort", "Big-O basics"]
+tasks = ["Implement inorder traversal", "Validate a binary search tree", "Solve kth-largest with a heap"]
+notes = "Draw the tree before writing code."
+
+[[day]]
+date = "2026-12-14"
+day_number = 13
+topic = "ai-tools"
+subtopics = ["AI for documentation", "Embeddings and semantic search demo", "Guardrails"]
+start = "09:00"
+end = "11:00"
+trainer = "Divya Shah"
+mode = "online"
+venue = "Google Meet"
+status = "upcoming"
+prerequisites = ["Python basics"]
+tasks = ["Generate README documentation for a small repo", "Try the semantic-search demo", "List three guardrail ideas for a chatbot"]
+notes = "Optional reading on embeddings is shared in the session chat."
+
+[[day]]
+date = "2026-12-15"
+day_number = 14
+topic = "hands-on-coding"
+subtopics = ["SQL joins and aggregates", "API debugging", "Performance profiling"]
+start = "09:00"
+end = "12:00"
+trainer = "Karthik Iyer"
+mode = "offline"
+venue = "Programming Lab 1"
+status = "upcoming"
+prerequisites = ["Basic SQL", "Postman or curl"]
+tasks = ["Write five join queries", "Trace one slow API request", "Profile a loop and improve it"]
+notes = "We will use a small sample database provided in the lab."
+
+[[day]]
+date = "2026-12-16"
+day_number = 15
+topic = "industry-project"
+subtopics = ["Sprint review", "Code quality gates", "Deployment planning"]
+start = "09:00"
+end = "13:00"
+trainer = "Meera Krishnan"
+mode = "offline"
+venue = "Project Room 3"
+status = "upcoming"
+prerequisites = ["Working project skeleton", "Sprint 1 board"]
+tasks = ["Demo the current increment", "Add a lint/test check to CI", "Write the deployment checklist"]
+notes = "Each team gets a 10-minute review slot. Keep demos working, not perfect."
+
+[[day]]
+date = "2026-12-17"
+day_number = 16
+topic = "interview-prep"
+subtopics = ["Technical mock interviews", "DSA communication", "Feedback loops"]
+start = "14:00"
+end = "17:00"
+trainer = "Nandini Rao"
+mode = "offline"
+venue = "Placement Cell Hall"
+status = "upcoming"
+prerequisites = ["One solved DSA problem you can explain"]
+tasks = ["Complete a 20-minute mock interview", "Score a peer using the rubric", "Record two things to improve"]
+notes = "Bring a printed copy of your resume for the interviewer."
+
+[[day]]
+date = "2026-12-18"
+day_number = 17
+topic = "core-java"
+subtopics = ["Multithreading basics", "Streams and lambdas", "JDBC overview"]
+start = "09:00"
+end = "12:00"
+trainer = "Priya Raman"
+mode = "offline"
+venue = "Seminar Hall A"
+status = "upcoming"
+prerequisites = ["Collections and generics"]
+tasks = ["Write a producer-consumer example", "Refactor loops into streams", "Connect to the sample database"]
+notes = "We will discuss when not to use parallelism."
+
+[[day]]
+date = "2026-12-19"
+day_number = 18
+topic = "dsa"
+subtopics = ["Graphs and BFS/DFS", "Shortest paths", "Dynamic programming intro"]
+start = "09:00"
+end = "12:30"
+trainer = "Arun Menon"
+mode = "offline"
+venue = "Lab 2"
+status = "upcoming"
+prerequisites = ["Trees and recursion"]
+tasks = ["Implement BFS on a grid", "Solve number-of-islands", "Attempt the coin-change warm-up"]
+notes = "Focus on correctness first, then optimise."
+
+[[day]]
+date = "2026-12-21"
+day_number = 19
+topic = "industry-project"
+subtopics = ["Final integration", "Testing strategy", "Demo storytelling"]
+start = "09:00"
+end = "13:00"
+trainer = "Meera Krishnan"
+mode = "offline"
+venue = "Project Room 3"
+status = "upcoming"
+prerequisites = ["Feature-complete MVP"]
+tasks = ["Run the full test suite", "Fix the top three bugs", "Prepare a five-minute demo"]
+notes = "Prioritise the demo path over new features."
+
+[[day]]
+date = "2026-12-22"
+day_number = 20
+topic = "interview-prep"
+subtopics = ["Project deep-dive", "System design basics", "Questions to ask the interviewer"]
+start = "10:00"
+end = "13:00"
+trainer = "Nandini Rao"
+mode = "offline"
+venue = "Placement Cell Hall"
+status = "upcoming"
+prerequisites = ["Project README and demo ready"]
+tasks = ["Explain your architecture in three minutes", "Sketch a simple URL shortener", "Prepare five questions for interviewers"]
+notes = "Expect follow-up questions about trade-offs."
+
+[[day]]
+date = "2026-12-23"
+day_number = 21
+topic = "hands-on-coding"
+subtopics = ["Contest-style practice", "Time management", "Editorial discussion"]
+start = "09:00"
+end = "12:00"
+trainer = "Karthik Iyer"
+mode = "offline"
+venue = "Programming Lab 1"
+status = "upcoming"
+prerequisites = ["A codeforces/leetcode account"]
+tasks = ["Solve the three-problem practice set", "Upsolve one failed problem", "Write a short post-mortem"]
+notes = "No leaderboard pressure. The goal is a repeatable solving process."
+
+[[day]]
+date = "2026-12-24"
+day_number = 22
+topic = "interview-prep"
+subtopics = ["Full mock interview day", "HR round practice", "Personal action plan"]
+start = "09:00"
+end = "12:00"
+trainer = "Nandini Rao"
+mode = "offline"
+venue = "Placement Cell Hall"
+status = "upcoming"
+prerequisites = ["Resume final draft", "Portfolio/GitHub links ready"]
+tasks = ["Complete two mock rounds", "Collect written feedback", "Set a 30-day practice plan"]
+notes = "Dress code is business casual for the mock rounds."

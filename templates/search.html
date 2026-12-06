@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header search-header">
+  <div>
+    <p class="eyebrow">Client-side · instant results</p>
+    <h1>Search everything</h1>
+    <p class="page-lead">Search topics, subtopics, trainers, tasks and dates. Results filter as you type, without a page reload.</p>
+  </div>
+</header>
+
+<div class="search-box">
+  <span class="search-icon" aria-hidden="true">⌕</span>
+  <input id="search-input" type="search" placeholder="Try “HashMap”, “mock interview” or “2026-12-08”…" autocomplete="off" aria-label="Search training content">
+</div>
+
+<div class="search-meta">
+  <p><strong id="search-count">{{ items.len() }}</strong> results</p>
+  <p class="muted small">Searches the titles, descriptions and dates on this page.</p>
+</div>
+
+<div id="search-results" class="search-results">
+  {% for item in items %}
+  <a class="search-result {{ item.kind_class }}" href="{{ item.url }}" data-search="{{ item.haystack }}">
+    <span class="search-kind">{{ item.kind }}</span>
+    <span class="search-result-body">
+      <strong>{{ item.title }}</strong>
+      <span>{{ item.subtitle }}</span>
+    </span>
+    <span class="search-arrow" aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div id="search-empty" class="empty-state" hidden>
+  <p class="empty-icon" aria-hidden="true">⌕</p>
+  <h2>No matches</h2>
+  <p>Try a shorter phrase, a topic name, a trainer, or a date like <code>2026-12</code>.</p>
+</div>
+{% endblock %}

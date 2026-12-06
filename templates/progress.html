@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Saved in this browser</p>
+    <h1>Progress tracker</h1>
+    <p class="page-lead">Tick off subtopics and daily tasks. Your progress is stored in localStorage, so it survives refreshes on this device.</p>
+  </div>
+  <div class="page-actions">
+    <button class="button button-ghost" type="button" id="progress-reset">Reset progress</button>
+  </div>
+</header>
+
+<noscript>
+  <div class="callout">JavaScript is required to save progress. The checklists below still work for this visit.</div>
+</noscript>
+
+<section class="panel overall-progress" id="progress-app">
+  <div class="progress" data-progress-scope="overall">
+    <div class="progress-head">
+      <h2>Overall completion</h2>
+      <strong data-progress-label>0%</strong>
+    </div>
+    <div class="progress-bar large" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span data-progress-fill></span>
+    </div>
+  </div>
+  <div class="progress-summary">
+    <div class="stat"><strong>{{ topics.len() }}</strong><span>topics</span></div>
+    <div class="stat"><strong>{{ total_checks }}</strong><span>checkpoints</span></div>
+    <div class="stat"><strong>{{ days.len() }}</strong><span>task days</span></div>
+  </div>
+</section>
+
+<section class="progress-topics" aria-labelledby="topic-progress-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Subtopic checklists</p>
+      <h2 id="topic-progress-heading">By topic</h2>
+    </div>
+  </div>
+  <div class="progress-topic-grid">
+    {% for topic in topics %}
+    <article class="panel progress-topic" style="--topic-color: {{ topic.color }}">
+      <div class="progress-topic-head">
+        <span class="topic-icon" aria-hidden="true">{{ topic.icon }}</span>
+        <div>
+          <h3>{{ topic.title }}</h3>
+          <p class="muted small">{{ topic.total_checks }} checkpoints across subtopics and daily tasks</p>
+        </div>
+      </div>
+      <div class="progress" data-progress-scope="{{ topic.slug }}">
+        <div class="progress-head">
+          <span>{{ topic.short_title }} completion</span>
+          <strong data-progress-label>0%</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span data-progress-fill></span>
+        </div>
+      </div>
+      <ul class="checklist">
+        {% for item in topic.subtopics %}
+        <li>
+          <label class="check-row">
+            <input class="progress-check" type="checkbox" id="{{ item.id }}" data-id="{{ item.id }}" data-topic="{{ item.topic_slug }}">
+            <span>{{ item.label }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel daily-tasks" aria-labelledby="daily-tasks-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Practical work</p>
+      <h2 id="daily-tasks-heading">Daily tasks</h2>
+    </div>
+  </div>
+  {% if days.is_empty() %}
+  <p class="muted">No daily tasks have been added to the timetable.</p>
+  {% else %}
+  <div class="daily-task-list">
+    {% for day in days %}
+    <article class="daily-task" style="--topic-color: {{ day.topic_color }}">
+      <div class="daily-task-head">
+        <div>
+          <h3><a href="{{ day.href }}">{{ day.date_long }}</a></h3>
+          <span class="badge badge-topic">{{ day.topic_title }}</span>
+        </div>
+      </div>
+      <ul class="checklist">
+        {% for item in day.tasks %}
+        <li>
+          <label class="check-row">
+            <input class="progress-check" type="checkbox" id="{{ item.id }}" data-id="{{ item.id }}" data-topic="{{ item.topic_slug }}">
+            <span>{{ item.label }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">December 2026 · Asia/Kolkata</p>
+    <h1>Training schedule</h1>
+    <p class="page-lead">Switch between the month calendar and the day-by-day timeline. Filters apply to both views.</p>
+  </div>
+  <div class="page-actions">
+    <a class="button" href="/schedule.ics">Export .ics</a>
+    <button class="button button-ghost" type="button" data-print>Print</button>
+  </div>
+</header>
+
+{% if schedule_note != "" %}
+<div class="callout">{{ schedule_note }}</div>
+{% endif %}
+
+<form class="filter-bar" method="get" action="/schedule" aria-label="Filter the schedule">
+  <input type="hidden" name="month" value="{{ month_value }}">
+  <label class="field">
+    <span>Topic</span>
+    <select name="topic">
+      <option value="all" {% if selected_topic == "all" %}selected{% endif %}>All topics</option>
+      {% for topic in topic_options %}
+      <option value="{{ topic.value }}" {% if topic.selected %}selected{% endif %}>{{ topic.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>Status</span>
+    <select name="status">
+      <option value="all" {% if selected_status == "all" %}selected{% endif %}>All statuses</option>
+      <option value="upcoming" {% if selected_status == "upcoming" %}selected{% endif %}>Upcoming</option>
+      <option value="done" {% if selected_status == "done" %}selected{% endif %}>Done</option>
+    </select>
+  </label>
+  <button class="button" type="submit">Apply filters</button>
+  {% if has_filters %}
+  <a class="button button-ghost" href="/schedule?month={{ month_value }}">Clear</a>
+  {% endif %}
+</form>
+
+<div class="schedule-toolbar">
+  <div class="view-toggle" role="group" aria-label="Choose schedule view">
+    <button type="button" class="is-active" data-view-toggle="calendar" aria-pressed="true">Calendar</button>
+    <button type="button" data-view-toggle="timeline" aria-pressed="false">Timeline</button>
+  </div>
+  <div class="jump-controls">
+    <label class="field inline">
+      <span>Jump to date</span>
+      <input id="jump-date" type="date" value="{{ today_iso }}">
+    </label>
+    <button class="button button-ghost" id="jump-today" type="button" data-today="{{ today_iso }}">Today</button>
+  </div>
+</div>
+
+<div class="month-nav">
+  <a class="month-arrow" href="{{ prev_month_url }}" aria-label="Previous month">← Previous</a>
+  <div>
+    <h2>{{ month_label }}</h2>
+    <p class="muted">{{ shown_count }} of {{ total_count }} sessions match your filters.</p>
+  </div>
+  <a class="month-arrow" href="{{ next_month_url }}" aria-label="Next month">Next →</a>
+</div>
+
+<section id="calendar-view" class="calendar-view" aria-label="Calendar view">
+  <div class="calendar-wrap">
+    <div class="calendar-weekdays" aria-hidden="true">
+      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+    <div class="calendar">
+      {% for week in weeks %}
+        {% for cell in week %}
+          {% if cell.has_session %}
+          <a class="calendar-cell has-session{% if !cell.in_month %} out-month{% endif %}{% if cell.is_today %} is-today{% endif %}" id="date-{{ cell.date_iso }}" href="{{ cell.href }}" style="--topic-color: {{ cell.topic_color }}" aria-label="{{ cell.topic_title }} on {{ cell.date_iso }}, {{ cell.time_range }}">
+            <span class="calendar-day">{{ cell.day_number }}</span>
+            <span class="calendar-dot" aria-hidden="true"></span>
+            <span class="calendar-topic">{{ cell.topic_short }}</span>
+            <span class="calendar-time">{{ cell.time_range }}</span>
+          </a>
+          {% else %}
+          <div class="calendar-cell{% if !cell.in_month %} out-month{% endif %}{% if cell.is_today %} is-today{% endif %}" id="date-{{ cell.date_iso }}">
+            <span class="calendar-day">{{ cell.day_number }}</span>
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  <p class="legend"><span class="legend-dot"></span> Each colour is a training topic. Select a session to open the full day plan.</p>
+</section>
+
+<section id="timeline-view" class="timeline-view" aria-label="Timeline view" hidden>
+  {% if days.is_empty() %}
+  <div class="empty-state">
+    <h2>No sessions match those filters</h2>
+    <p>Try clearing the topic or status filter.</p>
+    <a class="button button-ghost" href="/schedule?month={{ month_value }}">Clear filters</a>
+  </div>
+  {% else %}
+  <ol class="timeline">
+    {% for day in days %}
+    <li class="timeline-item" style="--topic-color: {{ day.topic_color }}">
+      <div class="timeline-date">
+        <span>{{ day.weekday }}</span>
+        <strong>{{ day.date_short }}</strong>
+        <small>Day {{ day.day_number }}</small>
+      </div>
+      <article class="timeline-card">
+        <div class="timeline-top">
+          <span class="badge badge-topic">{{ day.topic_title }}</span>
+          <span class="badge {{ day.status_class }}">{{ day.status_label }}</span>
+        </div>
+        <h3><a href="{{ day.href }}">{{ day.topic_title }}</a></h3>
+        <p class="timeline-subtopics">{{ day.subtopics_summary }}</p>
+        <div class="meta-row">
+          <span>◷ {{ day.time_range }}</span>
+          <span>⌖ {{ day.mode_label }} · {{ day.venue }}</span>
+          <span>☺ {{ day.trainer }}</span>
+        </div>
+        <a class="text-link" href="{{ day.href }}">Open day plan →</a>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endblock %}
